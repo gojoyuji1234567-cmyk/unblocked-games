@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unblocked Games</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 7%;background:#100c1c;
+ border-bottom:1px solid #302044;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+}
+.logo{font-size:25px;font-weight:bold;color:#b66cff}
+.logo span{color:white}
+nav a{color:#bbb;text-decoration:none;margin:0 10px}
+nav a:hover{color:#c17cff}
+.hero{text-align:center;padding:65px 15px 45px}
+.hero h1{font-size:42px;margin:0 0 12px}
+.hero h1 span{color:#b66cff}
+.hero p{color:#aaa}
+.search{
+ margin:25px auto;width:min(550px,90%);
+ display:flex;background:#191326;
+ border:1px solid #7544a3;border-radius:12px;
+ overflow:hidden;
+}
+.search input{
+ flex:1;min-width:0;padding:16px;
+ background:none;border:0;outline:0;color:white;
+ font-size:16px;
+}
+.search button{
+ background:#873ed0;color:white;border:0;
+ padding:0 22px;cursor:pointer;
+}
+main{max-width:1200px;margin:auto;padding:15px 22px 60px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{
+ background:#191326;color:#ccc;border:1px solid #352348;
+ padding:10px 18px;border-radius:20px;cursor:pointer;
+}
+.categories button.active,.categories button:hover{
+ background:#803cc1;color:white;
+}
+.section-title{margin:25px 0 18px;font-size:22px}
+.games{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:18px;
+}
+.card{
+ background:#151020;border:1px solid #30213e;
+ border-radius:13px;overflow:hidden;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#a65be9}
+.thumb{
+ height:125px;display:grid;place-items:center;
+ font-size:48px;background:linear-gradient(135deg,#32165a,#11101d);
+}
+.info{padding:14px}
+.info h3{margin:0 0 7px}
+.info p{color:#999;font-size:13px;margin:0 0 13px}
+.play{
+ display:block;text-align:center;text-decoration:none;
+ background:#7736b6;color:white;
+ padding:10px;border-radius:7px;font-weight:bold;
+ cursor:pointer;border:0;width:100%;
+}
+.play:hover{background:#984be0}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #302044}
+.empty{color:#aaa;text-align:center;padding:35px;display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">UNBLOCKED<span> GAMES</span></div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#games">Games</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>PLAY YOUR <span>FAVORITE GAMES</span></h1>
+ <p>Find your next favorite browser game.</p>
+ <div class="search">
+  <input id="search" placeholder="Search games..." oninput="filterGames()">
+  <button onclick="filterGames()">Search</button>
+ </div>
+</section>
+
+<main id="games">
+ <div class="categories">
+  <button class="active" onclick="setCategory('All',this)">All Games</button>
+  <button onclick="setCategory('Arcade',this)">Arcade</button>
+  <button onclick="setCategory('Puzzle',this)">Puzzle</button>
+  <button onclick="setCategory('Sports',this)">Sports</button>
+  <button onclick="setCategory('Racing',this)">Racing</button>
+ </div>
+
+ <h2 class="section-title">Featured Games</h2>
+ <div class="games" id="gameGrid"></div>
+ <div class="empty" id="empty">No games found.</div>
+</main>
+
+<footer id="about">
+ Unblocked Games • Made for browser gaming
+ <p>Only use games and websites permitted by your school.</p>
+</footer>
+
+<script>
+const games = [
+ {name:"Add Your Game 1",category:"Arcade",emoji:"🎮",url:""},
+ {name:"Add Your Game 2",category:"Puzzle",emoji:"🧩",url:""},
+ {name:"Add Your Game 3",category:"Sports",emoji:"🏀",url:""},
+ {name:"Add Your Game 4",category:"Racing",emoji:"🏎️",url:""},
+ {name:"Add Your Game 5",category:"Arcade",emoji:"👾",url:""},
+ {name:"Add Your Game 6",category:"Puzzle",emoji:"🧠",url:""},
+ {name:"Add Your Game 7",category:"Sports",emoji:"⚽",url:""},
+ {name:"Add Your Game 8",category:"Racing",emoji:"🏁",url:""}
+];
+
+let category="All";
+
+function renderGames(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("gameGrid");
+ const filtered=games.filter(game=>
+  (category==="All"||game.category===category)&&
+  game.name.toLowerCase().includes(query)
+ );
+ grid.innerHTML="";
+ filtered.forEach(game=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const thumb=document.createElement("div");
+  thumb.className="thumb";
+  thumb.textContent=game.emoji;
+  const info=document.createElement("div");
+  info.className="info";
+  const title=document.createElement("h3");
+  title.textContent=game.name;
+  const desc=document.createElement("p");
+  desc.textContent=game.category;
+  const link=document.createElement("a");
+  link.className="play";
+  link.textContent="PLAY NOW";
+  if(game.url){
+   link.href=game.url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+  }else{
+   link.href="#";
+   link.onclick=(event)=>{
+    event.preventDefault();
+    alert("Add a permitted game URL in the games list in index.html.");
+   };
+  }
+  info.append(title,desc,link);
+  card.append(thumb,info);
+  grid.append(card);
+ });
+ document.getElementById("empty").style.display=
+  filtered.length?"none":"block";
+}
+function filterGames(){renderGames()}
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".categories button")
+  .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderGames();
+}
+renderGames();
+</script>
+</body>
+</html>
